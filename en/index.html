@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rachel Hou — Portfolio</title>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VFB04NZ9Y9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VFB04NZ9Y9');</script>
+<style>
+  :root {
+    --gold: #C8AA78;
+    --dark: #111111;
+    --mid: #1E1E1E;
+    --light-bg: #F8F7F4;
+    --text-main: #1A1A1A;
+    --text-sub: #666666;
+    --text-light: #999999;
+    --white: #FFFFFF;
+    --radius: 12px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Helvetica Neue',Arial,'PingFang TC','Microsoft JhengHei',sans-serif; background:var(--light-bg); color:var(--text-main); }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:18px 60px; background:rgba(17,17,17,0.96); backdrop-filter:blur(10px); }
+  .nav-logo { font-size:16px; font-weight:700; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase; }
+  .nav-links { display:flex; gap:32px; list-style:none; }
+  .nav-links a { color:#aaa; text-decoration:none; font-size:13px; letter-spacing:0.08em; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--white); }
+
+  /* HERO */
+  .hero { background:var(--dark); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:120px 40px 80px; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--gold); }
+  .hero::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--gold); }
+  .hero-eyebrow { font-size:12px; letter-spacing:0.3em; color:var(--gold); text-transform:uppercase; margin-bottom:24px; }
+  .hero-name { font-size:clamp(52px,8vw,96px); font-weight:800; color:var(--white); letter-spacing:-0.02em; line-height:1; margin-bottom:48px; }
+  .hero-name span { color:var(--gold); }
+  .hero-tags { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-bottom:60px; }
+  .hero-tag { border:1px solid #333; color:#aaa; padding:8px 20px; border-radius:100px; font-size:13px; letter-spacing:0.05em; }
+  .scroll-hint { position:absolute; bottom:32px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; color:#555; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; }
+  .scroll-arrow { width:1px; height:40px; background:linear-gradient(to bottom,#555,transparent); animation:scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* SECTION */
+  section.cases { max-width:1280px; margin:0 auto; padding:80px 40px 120px; }
+  .section-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:48px; flex-wrap:wrap; gap:24px; }
+  .section-title { font-size:13px; letter-spacing:0.25em; text-transform:uppercase; color:var(--text-sub); margin-bottom:8px; }
+  .section-count { font-size:clamp(32px,4vw,48px); font-weight:800; color:var(--text-main); letter-spacing:-0.02em; }
+
+  /* FILTERS */
+  .filters { display:flex; gap:10px; flex-wrap:wrap; }
+  .filter-btn { padding:8px 20px; border-radius:100px; border:1.5px solid #ddd; background:transparent; font-size:13px; font-family:inherit; color:var(--text-sub); cursor:pointer; transition:all 0.2s; letter-spacing:0.03em; }
+  .filter-btn:hover { border-color:var(--dark); color:var(--dark); }
+  .filter-btn.active { background:var(--dark); border-color:var(--dark); color:var(--white); }
+
+  /* GRID */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:24px; }
+
+  /* CARD */
+  .card { background:var(--white); border-radius:var(--radius); overflow:hidden; transition:transform 0.3s ease,box-shadow 0.3s ease; cursor:pointer; display:flex; flex-direction:column; }
+  .card:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(0,0,0,0.12); }
+  .card.hidden { display:none; }
+  .card-image { height:200px; background:var(--mid); position:relative; overflow:hidden; }
+  .card-image img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease; }
+  .card:hover .card-image img { transform:scale(1.05); }
+  .card-image-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+  .card-image-placeholder .brand-big { font-size:28px; font-weight:800; letter-spacing:0.1em; opacity:0.35; }
+  .card-category-badge { position:absolute; top:14px; left:14px; padding:5px 12px; border-radius:100px; font-size:11px; font-weight:600; letter-spacing:0.06em; backdrop-filter:blur(6px); background:rgba(255,255,255,0.18); color:var(--white); border:1px solid rgba(255,255,255,0.3); }
+  .card-year-badge { position:absolute; top:14px; right:14px; padding:5px 12px; border-radius:100px; font-size:11px; font-weight:600; background:rgba(0,0,0,0.5); color:rgba(255,255,255,0.8); backdrop-filter:blur(6px); }
+  .accent-bar { height:3px; }
+  .card-body { padding:22px 24px 24px; display:flex; flex-direction:column; flex:1; }
+  .card-company { font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-light); margin-bottom:6px; }
+  .card-brand { font-size:20px; font-weight:800; letter-spacing:0.03em; margin-bottom:4px; line-height:1.2; }
+  .card-title { font-size:14px; color:var(--text-sub); margin-bottom:16px; line-height:1.5; }
+  .card-divider { height:1px; background:#eee; margin-bottom:16px; }
+  .card-role { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:6px; font-size:12px; font-weight:600; margin-bottom:16px; align-self:flex-start; }
+  .card-objective { font-size:13px; color:var(--text-main); line-height:1.7; margin-bottom:16px; flex:1; }
+  .card-bullets { list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .card-bullets li { display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:var(--text-sub); line-height:1.5; }
+  .bullet-dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; margin-top:6px; }
+  .card-scale { margin-top:16px; padding:10px 14px; background:var(--light-bg); border-radius:8px; font-size:12px; color:var(--text-sub); line-height:1.5; }
+  .card-scale strong { color:var(--text-main); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:3px; }
+  .card-click-hint { margin-top:14px; display:flex; align-items:center; gap:6px; font-size:11px; color:#bbb; letter-spacing:0.05em; }
+  .card-click-hint svg { opacity:0.5; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position:fixed; inset:0; z-index:500;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(4px);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    opacity:0; pointer-events:none;
+    transition:opacity 0.3s ease;
+  }
+  .modal-overlay.open { opacity:1; pointer-events:all; }
+
+  .modal {
+    background:var(--white);
+    border-radius:16px;
+    width:100%; max-width:860px;
+    max-height:90vh;
+    overflow-y:auto;
+    position:relative;
+    transform:translateY(20px) scale(0.98);
+    transition:transform 0.3s ease;
+    scrollbar-width:thin;
+  }
+  .modal-overlay.open .modal { transform:translateY(0) scale(1); }
+
+  .modal-close {
+    position:absolute; top:16px; right:16px;
+    width:36px; height:36px;
+    border-radius:50%;
+    background:rgba(0,0,0,0.07);
+    border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; color:#666;
+    transition:background 0.2s;
+    z-index:10;
+  }
+  .modal-close:hover { background:rgba(0,0,0,0.14); }
+
+  /* Modal Header (replaces hero image) */
+  .modal-header {
+    padding:32px 36px 28px;
+    border-top:5px solid var(--modal-accent,#C8AA78);
+    border-radius:16px 16px 0 0;
+    background:var(--white);
+  }
+  .modal-header-category {
+    display:inline-block; padding:4px 16px; border-radius:100px;
+    font-size:11px; font-weight:600; letter-spacing:0.08em;
+    border:1.5px solid var(--modal-accent,#C8AA78);
+    color:var(--modal-accent,#C8AA78);
+    margin-bottom:16px;
+  }
+  .modal-header-brand { font-size:30px; font-weight:800; color:var(--text-main); letter-spacing:0.02em; line-height:1.1; margin-bottom:8px; }
+  .modal-header-title { font-size:15px; color:var(--text-sub); line-height:1.6; }
+
+  /* Modal Slides — full images, no cropping */
+  .modal-slides { display:flex; flex-direction:column; gap:36px; }
+  .slide-num { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-light); margin-bottom:10px; }
+  .slide-img-wrap {
+    background:#f0f0ef; border-radius:10px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .slide-img-wrap img { width:100%; height:auto; display:block; }
+  .slide-caption {
+    margin-top:12px; font-size:13.5px; color:var(--text-sub);
+    line-height:1.8; padding:0 2px;
+  }
+
+  .modal-body { padding:32px; }
+  .modal-meta-row {
+    display:flex; gap:24px; flex-wrap:wrap;
+    padding-bottom:24px; border-bottom:1px solid #eee; margin-bottom:28px;
+  }
+  .modal-meta-item { display:flex; flex-direction:column; gap:4px; }
+  .modal-meta-label { font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-light); }
+  .modal-meta-value { font-size:14px; font-weight:600; color:var(--text-main); }
+
+  .modal-section { margin-bottom:28px; }
+  .modal-section-title {
+    font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--text-light); margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .modal-section-title::after { content:''; flex:1; height:1px; background:#eee; }
+
+  .modal-objective { font-size:15px; line-height:1.8; color:var(--text-main); }
+
+  .modal-bullets { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .modal-bullets li { display:flex; align-items:flex-start; gap:12px; font-size:14px; color:var(--text-sub); line-height:1.6; }
+  .modal-bullet-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; margin-top:7px; }
+
+  .modal-extra { font-size:14px; line-height:1.8; color:var(--text-sub); white-space:pre-line; }
+
+  .modal-scale-box {
+    background:var(--light-bg); border-radius:10px;
+    padding:16px 20px;
+    font-size:14px; color:var(--text-sub); line-height:1.7;
+  }
+  .modal-scale-box strong { display:block; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-main); margin-bottom:6px; }
+
+  .modal-images { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+  .modal-images img { width:100%; border-radius:8px; object-fit:cover; aspect-ratio:4/3; }
+
+  /* PDF embed */
+  .modal-pdf-wrap {
+    background:#f0f0ef; border-radius:10px; overflow:hidden;
+    position:relative;
+  }
+  .modal-pdf-wrap iframe {
+    width:100%; height:600px; border:none; display:block;
+  }
+  .modal-pdf-wrap.site-mode iframe {
+    height:80vh;
+  }
+
+  /* FOOTER */
+  footer { background:var(--dark); color:#555; text-align:center; padding:40px 20px; font-size:13px; letter-spacing:0.05em; }
+  footer span { color:var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rachel Hou</div>
+  <ul class="nav-links">
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="mailto:shinu830216@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Creative Planner &nbsp;·&nbsp; Brand Experience &nbsp;·&nbsp; Social Marketing</div>
+  <div class="hero-name">RACHEL<br><span>HOU</span></div>
+  <div class="hero-tags">
+    <span class="hero-tag">Brand Events</span>
+    <span class="hero-tag">Pop-up Activations</span>
+    <span class="hero-tag">Social Strategy</span>
+    <span class="hero-tag">Integrated Marketing</span>
+    <span class="hero-tag">Luxury &amp; Fashion</span>
+  </div>
+  <div class="scroll-hint"><div class="scroll-arrow"></div>Scroll</div>
+</div>
+
+<!-- CASES -->
+<section class="cases" id="cases">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Work Experience</div>
+      <div class="section-count">Selected Cases <span id="count-display" style="font-size:20px;font-weight:400;color:#999;margin-left:8px;"></span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="strategy">Strategy</button>
+        <button class="filter-btn" data-filter="social">Social</button>
+        <button class="filter-btn" data-filter="offline">Events</button>
+      </div>
+      <button id="sort-btn" style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:100px;border:1.5px solid #ddd;background:transparent;font-size:13px;font-family:inherit;color:var(--text-sub);cursor:pointer;transition:all 0.2s;letter-spacing:0.03em;white-space:nowrap;">
+        <span id="sort-icon">↑</span><span id="sort-label">Newest first</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- ① PRADA 2020 -->
+    <div class="card" data-category="strategy" data-id="prada">
+      <div class="card-image"><img src="../cover_images/Prada.jpg" alt="PRADA" onerror="this.parentElement.style.background='linear-gradient(135deg,#0a0a0a,#1a1a1a)';this.remove()"><span class="card-category-badge" style="background:rgba(0,0,0,0.55);color:#fff;border-color:rgba(0,0,0,0.2)">Integrated Marketing (Certification)</span><span class="card-year-badge" style="background:rgba(0,0,0,0.6);color:#fff">2020</span></div>
+      <div class="accent-bar" style="background:#d2d2d2"></div>
+      <div class="card-body">
+        <div class="card-company">WBSA Marketing Certification</div>
+        <div class="card-brand" style="color:#0a0a0a">PRADA</div>
+        <div class="card-title">Luxury Makeup Line — Market Entry Plan</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#f5f5f5;color:#333">✦ Self-initiated Certification Project</div>
+        <div class="card-objective">Took the WBSA marketing certification on my own initiative after entering the workforce, building a full market-entry strategy for a PRADA makeup line to prove my passion and fundamentals in marketing.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#d2d2d2"></span>STP market analysis + 7P marketing strategy</li>
+          <li><span class="bullet-dot" style="background:#d2d2d2"></span>Complete integrated marketing proposal</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ② AIGLE 2021 -->
+    <div class="card" data-category="offline" data-id="aigle">
+      <div class="card-image"><img src="../cover_images/Aigle.png" alt="AIGLE" onerror="this.parentElement.style.background='linear-gradient(135deg,#1C4824,#2d6b35)';this.remove()"><span class="card-category-badge" style="background:rgba(0,0,0,0.55);color:#fff;border-color:rgba(0,0,0,0.2)">Event Planning</span><span class="card-year-badge" style="background:rgba(0,0,0,0.6);color:#fff">2021</span></div>
+      <div class="accent-bar" style="background:#6EB95F"></div>
+      <div class="card-body">
+        <div class="card-company">Lesmor Creative</div>
+        <div class="card-brand" style="color:#1C4824">AIGLE</div>
+        <div class="card-title">FW2021 Brand Ambassador Launch &amp; Fashion Show</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#e8f5e9;color:#1C4824">✦ Junior Creative Planner · Supporting Execution</div>
+        <div class="card-objective">Supported the execution of AIGLE's brand ambassador launch and fashion show, helping plan the run-of-show and on-site brand experience details.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#6EB95F"></span>Theme: WINTER URBAN PARK RE/CONNECT</li>
+          <li><span class="bullet-dot" style="background:#6EB95F"></span>Venue: 1862 Theatre, Shanghai | 300 guests</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ② BVLGARI -->
+    <div class="card" data-category="offline" data-id="bvlgari">
+      <div class="card-image"><img src="../cover_images/Bvlgari.png" alt="BVLGARI" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a1410,#2c221a)';this.remove()"><span class="card-category-badge">Luxury Gala Event</span><span class="card-year-badge">2021</span></div>
+      <div class="accent-bar" style="background:#C5A55A"></div>
+      <div class="card-body">
+        <div class="card-company">Apax Group</div>
+        <div class="card-brand" style="color:#1a1410">BVLGARI</div>
+        <div class="card-title">Magnifica High Jewelry Gala Dinner, Shanghai 2021</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#fdf8ed;color:#7a5a10">✦ Event Execution</div>
+        <div class="card-objective">Owned late-stage execution coordination — model casting, venue confirmation, and guest flow planning — to ensure a flawless gala dinner.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#C5A55A"></span>Aurora Museum, Shanghai | Red carpet + celebrity flow</li>
+          <li><span class="bullet-dot" style="background:#C5A55A"></span>VIP mingle + HJ show + high-jewelry safe house</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ③ DIOR -->
+    <div class="card" data-category="offline" data-id="dior">
+      <div class="card-image"><img src="../cover_images/Dior.png" alt="DIOR" onerror="this.parentElement.style.background='linear-gradient(135deg,#28231E,#3a3028)';this.remove()"><span class="card-category-badge">Internal Brand Event</span><span class="card-year-badge">2021</span></div>
+      <div class="accent-bar" style="background:#BE9664"></div>
+      <div class="card-body">
+        <div class="card-company">Lesmor Creative</div>
+        <div class="card-brand" style="color:#28231E">DIOR</div>
+        <div class="card-title">PCD Annual Dinner, Sanya</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#fdf6ec;color:#8a6030">✦ Junior Creative Planner · Supporting Execution</div>
+        <div class="card-objective">Supported the execution of DIOR's annual staff dinner, helping shape the immersive experience details and on-site delivery.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#BE9664"></span>Theme: A Story of Passion / Bohemian Riviera</li>
+          <li><span class="bullet-dot" style="background:#BE9664"></span>Venue: Atlantis Sanya | 500 employees</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ④ IWC -->
+    <div class="card" data-category="offline" data-id="iwc">
+      <div class="card-image"><img src="../cover_images/IWC.png" alt="IWC" onerror="this.parentElement.style.background='linear-gradient(135deg,#141928,#1e2535)';this.remove()"><span class="card-category-badge">Online + Offline Two-City Event</span><span class="card-year-badge">2021</span></div>
+      <div class="accent-bar" style="background:#B49B64"></div>
+      <div class="card-body">
+        <div class="card-company">Lesmor Creative</div>
+        <div class="card-brand" style="color:#141928">IWC SCHAFFHAUSEN</div>
+        <div class="card-title">FY22 The Big Pilot Campaign</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#f8f4ec;color:#7a6530">✦ Junior Creative Planner · Supporting Execution</div>
+        <div class="card-objective">Supported IWC's FY22 two-city roadshow, helping plan the online-to-offline journey and on-site experience details.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#B49B64"></span>Concept: DARING VISIONARIES | Two-city tour</li>
+          <li><span class="bullet-dot" style="background:#B49B64"></span>Taikoo Li Chengdu + Taikoo Hui Shanghai VIP gala dinner</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ⑤ STUART WEITZMAN -->
+    <div class="card" data-category="offline" data-id="sw">
+      <div class="card-image"><img src="../cover_images/Stuart_Weitzman.png" alt="Stuart Weitzman" onerror="this.parentElement.style.background='linear-gradient(135deg,#0a0a0a,#1a1a1a)';this.remove()"><span class="card-category-badge" style="background:rgba(0,0,0,0.55);color:#fff;border-color:rgba(0,0,0,0.2)">Pop-up Store</span><span class="card-year-badge" style="background:rgba(0,0,0,0.6);color:#fff">2021</span></div>
+      <div class="accent-bar" style="background:#DCC8B4"></div>
+      <div class="card-body">
+        <div class="card-company">Lesmor Creative</div>
+        <div class="card-brand" style="color:#0a0a0a">STUART WEITZMAN</div>
+        <div class="card-title">Qixi Pop-up Store — LOVE, OUT OF THE BOX</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#f5f0eb;color:#5a4a3a">✦ Lead Creative Planner · End-to-end</div>
+        <div class="card-objective">Independently planned Stuart Weitzman's Qixi (Chinese Valentine's Day) pop-up store from creative concept to on-site execution, breaking holiday clichés to welcome a wider crowd.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#DCC8B4"></span>Jing'an Kerry Centre, Shanghai (Jul 28 – Aug 18)</li>
+          <li><span class="bullet-dot" style="background:#DCC8B4"></span>Hug vending machine / instant photos / fashion illustration / DIY beading</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ⑥ COACH -->
+    <div class="card" data-category="offline" data-id="coach">
+      <div class="card-image"><img src="../cover_images/Coach.png" alt="Coach" onerror="this.parentElement.style.background='linear-gradient(135deg,#2d1e12,#3d2a18)';this.remove()"><span class="card-category-badge">Retail Event</span><span class="card-year-badge">2021</span></div>
+      <div class="accent-bar" style="background:#C39B5A"></div>
+      <div class="card-body">
+        <div class="card-company">Lesmor Creative</div>
+        <div class="card-brand" style="color:#2d1e12">COACH</div>
+        <div class="card-title">Fall 2021 Pop-Up Outpost — Back to Retro</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#fdf6ec;color:#7a5a20">✦ Junior Creative Planner · Supporting Execution</div>
+        <div class="card-objective">Supported COACH's Fall 2021 pop-up, helping deliver the interactive installations and VIP program on site.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#C39B5A"></span>3D photo booth + pop-art photo machine + DIY beading</li>
+          <li><span class="bullet-dot" style="background:#C39B5A"></span>VIP Cinema: trunk show + guided brand mingle</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ⑦ UBER EATS Anniversary -->
+    <div class="card" data-category="social" data-id="ubereats1">
+      <div class="card-image"><img src="../cover_images/UberEats.png" alt="Uber Eats" style="object-position:center bottom" onerror="this.parentElement.style.background='linear-gradient(135deg,#000,#111)';this.remove()"><span class="card-category-badge">Social Marketing + Offline Event</span><span class="card-year-badge">2022</span></div>
+      <div class="accent-bar" style="background:#06D34D"></div>
+      <div class="card-body">
+        <div class="card-company">Ogilvy</div>
+        <div class="card-brand" style="color:#000">UBER EATS</div>
+        <div class="card-title">Brand Social Lead — Anniversary · Promotions · Move with Pride</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#e8fdf1;color:#006620">✦ Senior Account Executive (Brand AE)</div>
+        <div class="card-objective">As brand AE for Uber Eats Taiwan, coordinated social marketing planning — the 6th-anniversary post series, promotion copy, playful community content, and the Move with Pride program.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#06D34D"></span>Brand social post planning · promo copywriting · playful interactive posts</li>
+          <li><span class="bullet-dot" style="background:#06D34D"></span>Move with Pride — social planning lead</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ⑧ UBER EATS Monthly Reports -->
+    <div class="card" data-category="social" data-id="ubereats2">
+      <div class="card-image" style="background:linear-gradient(135deg,#0a0f0a,#0d1a0e);"><div class="card-image-placeholder"><span class="brand-big" style="color:#06D34D;font-size:22px;opacity:0.5">SOCIAL<br>REPORT</span></div><span class="card-category-badge">Social Management</span><span class="card-year-badge">2022</span></div>
+      <div class="accent-bar" style="background:#06D34D"></div>
+      <div class="card-body">
+        <div class="card-company">Ogilvy</div>
+        <div class="card-brand" style="color:#000">UBER EATS</div>
+        <div class="card-title">Monthly Social Reports — August to December</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#e8fdf1;color:#006620">✦ Senior Account Executive</div>
+        <div class="card-objective">Tracked monthly social performance, delivered data insights with next-step recommendations, and built a systematic KPI tracking framework.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#06D34D"></span>5 monthly reports (August–December)</li>
+          <li><span class="bullet-dot" style="background:#06D34D"></span>FB / IG performance tracking + optimization recommendations</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ⑨ WYETH S-26 -->
+    <div class="card" data-category="social" data-id="wyeth">
+      <div class="card-image"><img src="../cover_images/Wyeth.jpg" alt="Wyeth S-26" onerror="this.parentElement.style.background='linear-gradient(135deg,#6E4B0F,#8a6020)';this.remove()"><span class="card-category-badge" style="background:rgba(0,0,0,0.55);color:#fff;border-color:rgba(0,0,0,0.2)">Social Strategy</span><span class="card-year-badge" style="background:rgba(0,0,0,0.6);color:#fff">2022</span></div>
+      <div class="accent-bar" style="background:#E1BE69"></div>
+      <div class="card-body">
+        <div class="card-company">Ogilvy</div>
+        <div class="card-brand" style="color:#6E4B0F">WYETH S-26</div>
+        <div class="card-title">S-26 Social Marketing — KOC Program &amp; Competitive Research</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#fdf8ec;color:#7a5a10">✦ Senior Account Executive</div>
+        <div class="card-objective">Developed KOC collaboration plans and competitive research for S-26 infant formula to strengthen its differentiated positioning.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#E1BE69"></span>KOC collaboration brief + shoot styling brief</li>
+          <li><span class="bullet-dot" style="background:#E1BE69"></span>26-page competitive deep-dive (vs. Nestlé NAN lines)</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ⑩ MAGNUM -->
+    <div class="card" data-category="social" data-id="magnum">
+      <div class="card-image"><img src="../cover_images/Magnum.png" alt="Magnum" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0a00,#2e1500)';this.remove()"><span class="card-category-badge">Global TVC</span><span class="card-year-badge">2022</span></div>
+      <div class="accent-bar" style="background:#D4A843"></div>
+      <div class="card-body">
+        <div class="card-company">Fred &amp; Farid</div>
+        <div class="card-brand" style="color:#1a0a00">MAGNUM</div>
+        <div class="card-title">Intense Dark Global TVC Production</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#fdf8ec;color:#8a5a10">✦ Account Executive</div>
+        <div class="card-objective">Owned the editing and storyboard development for Magnum's Intense Dark global TVC; the Mini Cup social proposal was an extension project.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#D4A843"></span>Intense Dark global TVC editing · storyboard development (owner)</li>
+          <li><span class="bullet-dot" style="background:#D4A843"></span>Mini Cup social creative proposal (extension project)</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ⑪ MIZONE -->
+    <div class="card" data-category="social" data-id="mizone">
+      <div class="card-image"><img src="../cover_images/Mizone.png" alt="Mizone" onerror="this.parentElement.style.background='linear-gradient(135deg,#001a33,#002244)';this.remove()"><span class="card-category-badge" style="background:rgba(0,0,0,0.55);color:#fff;border-color:rgba(0,0,0,0.2)">Brand Ambassador TVC</span><span class="card-year-badge" style="background:rgba(0,0,0,0.6);color:#fff">2022</span></div>
+      <div class="accent-bar" style="background:#0099CC"></div>
+      <div class="card-body">
+        <div class="card-company">Fred &amp; Farid</div>
+        <div class="card-brand" style="color:#001a33">MIZONE</div>
+        <div class="card-title">Liu Haoran Ambassador TVC — "MY PULSE MY CALL"</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#e8f6fc;color:#005577">✦ Account Executive</div>
+        <div class="card-objective">A multi-scenario TVC series fronted by brand ambassador Liu Haoran, bringing the "my pulse, my call" brand spirit to life.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#0099CC"></span>Three 15s TVCs: action hero / photographer / explorer</li>
+          <li><span class="bullet-dot" style="background:#0099CC"></span>MY PULSE MY CALL · 4 VITAMINS · STATE ALL IN</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ⑫ SHAKIRA -->
+    <div class="card" data-category="social" data-id="shakira">
+      <div class="card-image"><img src="../cover_images/Shakira.png" alt="Shakira" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0030,#2d0050)';this.remove()"><span class="card-category-badge" style="background:rgba(0,0,0,0.55);color:#fff;border-color:rgba(0,0,0,0.2)">TVC + Integrated Marketing</span><span class="card-year-badge" style="background:rgba(0,0,0,0.6);color:#fff">2022</span></div>
+      <div class="accent-bar" style="background:#9B59D0"></div>
+      <div class="card-body">
+        <div class="card-company">Fred &amp; Farid</div>
+        <div class="card-brand" style="color:#1a0030">SHAKIRA</div>
+        <div class="card-title">"Ling Qi Moment" TVC Production &amp; Annual Event Video</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#f5eeff;color:#5a1a99">✦ Account Executive</div>
+        <div class="card-objective">Built around the brand slogan "Ling Qi Moment" — owned TVC production and annual-event video editing, extending into social content and KV visuals.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#9B59D0"></span>Ling Qi Moment slogan · TVC production · event video editing</li>
+          <li><span class="bullet-dot" style="background:#9B59D0"></span>KV direction + social content planning</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+    <!-- ⑬ EARNEST LIVING -->
+    <div class="card" data-category="strategy" data-id="earnestliving" data-url="../Earnest%20Living/brand-case-en.html">
+      <div class="card-image"><img src="../cover_images/EarnestLiving.jpg" alt="Earnest Living" onerror="this.parentElement.style.background='linear-gradient(135deg,#C4B49A,#a8946a)';this.remove()"><span class="card-category-badge" style="background:rgba(0,0,0,0.55);color:#fff;border-color:rgba(0,0,0,0.2)">Brand Strategy × E-commerce</span><span class="card-year-badge" style="background:rgba(0,0,0,0.6);color:#fff">2023–2026</span></div>
+      <div class="accent-bar" style="background:#C4B49A"></div>
+      <div class="card-body">
+        <div class="card-company">Jason Craft</div>
+        <div class="card-brand" style="color:#3A3A3A">EARNEST LIVING</div>
+        <div class="card-title">Full Brand Ownership — Strategy · Product · Social · Visuals</div>
+        <div class="card-divider"></div>
+        <div class="card-role" style="background:#f5f0e8;color:#5a4a2a">✦ Brand &amp; Product Team Leader</div>
+        <div class="card-objective">Led the brand's transformation from an Amazon white-label seller into a lifestyle brand — owning brand strategy, audience positioning, product architecture, social planning, and visual execution.</div>
+        <ul class="card-bullets">
+          <li><span class="bullet-dot" style="background:#C4B49A"></span>Brand strategy · audience positioning · product architecture</li>
+          <li><span class="bullet-dot" style="background:#C4B49A"></span>Social planning · visual execution · e-commerce creative</li>
+        </ul>
+        <div class="card-click-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>View full case</div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>Rachel Hou &nbsp;&nbsp;|&nbsp;&nbsp; <span>shinu830216@gmail.com</span></footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-header" id="modalHeader">
+      <div class="modal-header-category" id="modalCategory"></div>
+      <div class="modal-header-brand" id="modalBrand"></div>
+      <div class="modal-header-title" id="modalTitle"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-meta-row" id="modalMeta"></div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Objective</div>
+        <p class="modal-objective" id="modalObjective"></p>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Key Work</div>
+        <ul class="modal-bullets" id="modalBullets"></ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Scale / Results</div>
+        <div class="modal-scale-box" id="modalScale"></div>
+      </div>
+
+      <div class="modal-section" id="modalVideoSection" style="display:none">
+        <div class="modal-section-title">TVC Video</div>
+        <video id="modalVideo" controls style="width:100%;border-radius:8px;background:#000;max-height:480px"></video>
+      </div>
+
+      <div class="modal-section" id="modalSlidesSection" style="display:none">
+        <div class="modal-section-title">Full Presentation</div>
+        <div id="modalPdfWrap" class="modal-pdf-wrap" style="display:none">
+          <iframe id="modalPdfFrame" src="" title="presentation"></iframe>
+        </div>
+        <div class="modal-slides" id="modalSlides"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Case Data ──────────────────────────────────────────────────────────
+const cases = {
+  aigle: {
+    image: '../cover_images/Aigle.png',
+    category: 'Event Planning', brand: 'AIGLE', title: 'FW2021 Brand Ambassador Launch & Fashion Show',
+    accent: '#6EB95F',
+    meta: [
+      { label: 'Company', value: 'Lesmor Creative' },
+      { label: 'Role', value: 'Junior Creative Planner · Supporting Execution' },
+      { label: 'Year', value: '2021' },
+      { label: 'Type', value: 'Brand Event · Fashion Show' }
+    ],
+    objective: 'Launch brand ambassador Shawn Dou alongside the FW2021 fashion show — a fully immersive brand experience built to strengthen AIGLE\'s image in the China market.',
+    bullets: [
+      'Theme: WINTER URBAN PARK RE/CONNECT',
+      'Venue: 1862 Theatre, Shanghai',
+      'Four show chapters: Urban Traveler / Future Tech / Winter Passion / Snowy Christmas',
+      'Ambassador reveal ceremony design',
+      'After-party planning & execution'
+    ],
+    slides: [],
+    pdfUrl: 'https://drive.google.com/file/d/1x4yDr0nd8FZe3Sz7xrkiTk2xCrFRrs8F/preview',
+    scale: '300 guests | media + KOLs + VIP guests'
+  },
+  bvlgari: {
+    image: '../cover_images/Bvlgari.png',
+    category: 'Luxury Gala Event', brand: 'BVLGARI', title: 'Magnifica High Jewelry Gala Dinner, Shanghai 2021',
+    accent: '#C5A55A',
+    meta: [
+      { label: 'Company', value: 'Apax Group' },
+      { label: 'Role', value: 'Event Execution' },
+      { label: 'Year', value: '2021' },
+      { label: 'Type', value: 'Luxury Gala · HJ Show' }
+    ],
+    objective: 'Owned late-stage execution coordination for the BVLGARI Magnifica gala dinner — model casting and fittings, venue confirmation, celebrity and VIP guest flow planning — ensuring a zero-error night at the very top end.',
+    bullets: [
+      'Model casting · model fitting proposal',
+      'Dedicated flow planning for celebrities and VIP guests',
+      'Venue: Aurora Museum, Shanghai — space confirmation & styling coordination',
+      'Red carpet run-of-show',
+      'High-jewelry safe house + celebrity/model backstage service flow',
+      'F&B circulation + staffing plan'
+    ],
+    slides: [],
+    pdfUrl: '../presentations/bvlgari.pdf',
+    scale: 'Owned late-stage execution | celebrity + VIP guest flows | top-tier gala coordination'
+  },
+  dior: {
+    image: '../cover_images/Dior.png',
+    category: 'Internal Brand Event', brand: 'DIOR', title: 'PCD Annual Dinner, Sanya',
+    accent: '#BE9664',
+    meta: [
+      { label: 'Company', value: 'Lesmor Creative' },
+      { label: 'Role', value: 'Junior Creative Planner · Supporting Execution' },
+      { label: 'Year', value: '2021' },
+      { label: 'Type', value: 'Annual Staff Dinner' }
+    ],
+    objective: 'A top-tier annual staff dinner blending DIOR\'s brand DNA with Sanya\'s tropical setting — an immersive experience designed to deepen employees\' pride and sense of belonging.',
+    bullets: [
+      'Theme: A Story of Passion / Bohemian Riviera',
+      'Venue: Atlantis Sanya',
+      'DIOR photo tunnel — light-and-shadow photo installation',
+      'Dress code planning (Bohemian style guide)',
+      'Dinner program & show flow design',
+      'Lucky draw segment planning'
+    ],
+    slides: [],
+    pdfUrl: '../presentations/dior.pdf',
+    scale: '500 DIOR employees'
+  },
+  iwc: {
+    image: '../cover_images/IWC.png',
+    category: 'Online + Offline Two-City Event', brand: 'IWC SCHAFFHAUSEN', title: 'FY22 The Big Pilot Campaign',
+    accent: '#B49B64',
+    meta: [
+      { label: 'Company', value: 'Lesmor Creative' },
+      { label: 'Role', value: 'Junior Creative Planner · Supporting Execution' },
+      { label: 'Year', value: '2021' },
+      { label: 'Type', value: 'O2O Two-City Event' }
+    ],
+    objective: 'A complete O2O experience for IWC\'s FY22 Big Pilot launch — igniting conversation online while a two-city offline tour deepened ties with high-end clients and actively opened up the Gen Z market.',
+    bullets: [
+      'Brand concept: DARING VISIONARIES',
+      'Online KOL/KOC UGC hashtag campaign',
+      'Stop 1 — Taikoo Li Chengdu: 50-guest opening with media / KOLs / celebrities',
+      'Stop 2 — Taikoo Hui Shanghai: 70–80 guest VIP gala dinner',
+      'Exhibition space design & run-of-show for both cities',
+      'Weekend public open-house experience'
+    ],
+    slides: [],
+    pdfUrl: 'https://drive.google.com/file/d/19n8g-mGHV13Z6RdK20LIM0o_j1sOsBpf/preview',
+    scale: 'Chengdu 50-guest opening + Shanghai 70–80 guest VIP gala + weekend public days'
+  },
+  sw: {
+    image: '../cover_images/Stuart_Weitzman.png',
+    category: 'Pop-up Store', brand: 'STUART WEITZMAN', title: 'Qixi Pop-up Store — LOVE, OUT OF THE BOX',
+    accent: '#DCC8B4',
+    meta: [
+      { label: 'Company', value: 'Lesmor Creative' },
+      { label: 'Role', value: 'Lead Creative Planner · End-to-end' },
+      { label: 'Year', value: '2021' },
+      { label: 'Type', value: 'Pop-up · Seasonal Campaign' }
+    ],
+    objective: 'Independently planned Stuart Weitzman\'s Qixi (Chinese Valentine\'s Day) pop-up store end to end — creative concept, interactive installations, product curation, and on-site execution — breaking traditional Qixi clichés to create a high-buzz brand experience for a wider crowd.',
+    bullets: [
+      'Location: Jing\'an Kerry Centre, Shanghai (Jul 28 – Aug 18)',
+      'Installation: hug vending machine',
+      'Installation: instant-photo check-in station',
+      'Installation: kiss-the-heart interactive screen',
+      'In-store service: live fashion illustration portraits',
+      'In-store activity: DIY beading workshop',
+      'Qixi-exclusive products: men\'s / women\'s / LGBT-inclusive editions'
+    ],
+    slides: [],
+    pdfUrl: '../presentations/sw.pdf',
+    scale: 'Open to the public for 21 days | inclusive audiences | multiple photo-op installations'
+  },
+  coach: {
+    image: '../cover_images/Coach.png',
+    category: 'Retail Event', brand: 'COACH', title: 'Fall 2021 Pop-Up Outpost — Back to Retro',
+    accent: '#C39B5A',
+    meta: [
+      { label: 'Company', value: 'Lesmor Creative' },
+      { label: 'Role', value: 'Junior Creative Planner · Supporting Execution' },
+      { label: 'Year', value: '2021' },
+      { label: 'Type', value: 'Pop-Up · Retail Event' }
+    ],
+    objective: 'A "Back to Retro" dual-track strategy: outdoor interactive installations to draw new customers into the store, while an exclusive VIP cinema experience rewarded loyal clients — lifting the overall brand experience.',
+    bullets: [
+      'Ch.1 outdoor installation: 3D flip photo booth',
+      'Ch.1 outdoor installation: retro pop-art photo machine',
+      'Ch.2 VIP Cinema: trunk show display',
+      'Ch.2 VIP Cinema: guided brand mingle',
+      'Ch.3: Perler-bead DIY workshop',
+      'VIP invitation design: retro cinema ticket'
+    ],
+    slides: [],
+    pdfUrl: '../presentations/coach.pdf',
+    scale: 'VIP private program + public interactive installations in parallel'
+  },
+  ubereats1: {
+    image: '../cover_images/UberEats.png',
+    category: 'Social Marketing + Integrated Campaigns', brand: 'UBER EATS', title: 'Brand Social Lead — Anniversary · Promotions · Move with Pride',
+    accent: '#06D34D',
+    meta: [
+      { label: 'Company', value: 'Ogilvy' },
+      { label: 'Role', value: 'Senior Account Executive (Brand AE)' },
+      { label: 'Year', value: '2022' },
+      { label: 'Type', value: 'Social Marketing · Integrated Campaigns' }
+    ],
+    objective: 'As brand AE for Uber Eats Taiwan, coordinated the full scope of brand social marketing — the 6th-anniversary post series, promotion copywriting, playful interactive posts, and social planning for the Move with Pride program — building brand buzz and local connection.',
+    bullets: [
+      'Brand social post planning (FB/IG, bilingual)',
+      '6th-anniversary post series',
+      'Promotion campaign social copywriting',
+      'Playful interactive post ideas',
+      'Move with Pride — social planning lead',
+      'Social support for the three-city night-market event (Taipei / Taichung / Kaohsiung)'
+    ],
+    slides: [],
+    pdfUrl: '../presentations/ubereats1.pdf',
+    scale: 'Brand AE lead | full social marketing scope | Move with Pride program'
+  },
+  ubereats2: {
+    image: '',
+    category: 'Social Management', brand: 'UBER EATS', title: 'Monthly Social Reports — August to December',
+    accent: '#06D34D',
+    meta: [
+      { label: 'Company', value: 'Ogilvy' },
+      { label: 'Role', value: 'Senior Account Executive' },
+      { label: 'Year', value: '2022' },
+      { label: 'Type', value: 'Social Management · Analytics' }
+    ],
+    objective: 'Systematically tracked Uber Eats\' monthly social performance, turned the data into insights and strategy recommendations, and helped the client build a social marketing framework that keeps improving.',
+    bullets: [
+      '5 monthly reports (August–December)',
+      'Facebook post-level performance tracking',
+      'Instagram post-level performance tracking',
+      'Overall social performance trend analysis',
+      'Monthly content optimization recommendations',
+      'Systematic social KPI tracking framework'
+    ],
+    slides: [],
+    pdfUrl: '../presentations/ubereats2.pdf',
+    scale: '5 consecutive months of social management | data-driven optimization'
+  },
+  wyeth: {
+    image: '../cover_images/Wyeth.jpg',
+    category: 'Social Strategy', brand: 'WYETH S-26', title: 'S-26 Social Marketing — KOC Program & Competitive Research',
+    accent: '#E1BE69',
+    meta: [
+      { label: 'Company', value: 'Ogilvy' },
+      { label: 'Role', value: 'Senior Account Executive' },
+      { label: 'Year', value: '2022' },
+      { label: 'Type', value: 'Social Strategy · Competitive Research' }
+    ],
+    objective: 'A complete social marketing strategy for Wyeth\'s S-26 infant formula lines — KOC collaboration plans, shoot planning, and an in-depth competitive study to strengthen the brand\'s differentiated positioning.',
+    bullets: [
+      'S-26 × Qiaohu line — KOC collaboration brief',
+      'S-26 sensitive-formula line — shoot styling brief',
+      '26-page in-depth competitive research report',
+      'Competitor: Nestlé NAN 3',
+      'Competitor: Nestlé NAN hydrolyzed lines',
+      'OTV advertising strategy analysis',
+      'KOL collaboration model analysis',
+      'Promotion strategy analysis'
+    ],
+    slides: [],
+    pdfUrl: 'https://drive.google.com/file/d/1YF9_A-w7b7fnkXhps_rnmN6DpuGGsIg-/preview',
+    scale: '26-page competitive report | full KOC brief + shoot brief set'
+  },
+  magnum: {
+    image: '../cover_images/Magnum.png',
+    category: 'Global TVC', brand: 'MAGNUM', title: 'Intense Dark Global TVC Production',
+    accent: '#D4A843',
+    meta: [
+      { label: 'Company', value: 'Fred & Farid' },
+      { label: 'Role', value: 'Account Executive' },
+      { label: 'Year', value: '2022' },
+      { label: 'Type', value: 'Global TVC' }
+    ],
+    objective: 'Owned the editing and storyboard development for Magnum\'s Intense Dark global TVC, keeping every frame on the brand\'s premium tone. The Mini Cup social proposal was a smaller extension project.',
+    bullets: [
+      'Intense Dark global TVC editing (owner)',
+      'Intense Dark TVC storyboard (STB) development',
+      'Pacing · brand tone · post-production quality control',
+      'Mini Cup social creative proposal (extension project)'
+    ],
+    slides: [],
+    pdfUrl: [
+      { label: 'Intense Dark TVC Storyboard', url: 'https://drive.google.com/file/d/1b67BUdrBI8JbheFftt9mFMpvVs-hFBSZ/preview' },
+      { label: 'Intense Dark TVC Edit', url: 'https://drive.google.com/file/d/1qo4LH4kZB2N-n-78jiY1HR-15EgCRsLh/preview' },
+      { label: 'Mini Cup Social Proposal', url: 'https://drive.google.com/file/d/17R0PcCPdglQXUe4LBYsev3q0BCQ9tWe1/preview' }
+    ],
+    scale: 'Owned Intense Dark global TVC production | Mini Cup extension project'
+  },
+  mizone: {
+    image: '../cover_images/Mizone.png',
+    category: 'Brand Ambassador TVC', brand: 'MIZONE', title: 'Liu Haoran Ambassador TVC — "MY PULSE MY CALL"',
+    accent: '#0099CC',
+    meta: [
+      { label: 'Company', value: 'Fred & Farid' },
+      { label: 'Role', value: 'Account Executive' },
+      { label: 'Year', value: '2022' },
+      { label: 'Type', value: 'TVC · Brand Ambassador' }
+    ],
+    objective: 'A multi-scenario TVC series fronted by brand ambassador Liu Haoran — the "chosen path / go for better" concept bringing the "my pulse, my call" brand spirit to life and deepening resonance with Gen Z.',
+    bullets: [
+      'Brand slogan: MY PULSE MY CALL',
+      'VO message: 4 VITAMINS · DRINK ALL IN · STATE ALL IN',
+      'TVC #1 (15s): action hero — detective-drama scene',
+      'TVC #2 (15s): photographer — creator theme',
+      'TVC #3 (15s): explorer — outdoor adventure scene',
+      'Storyboard development & visual direction proposals',
+      'Shoot direction proposals & detail alignment'
+    ],
+    slides: [],
+    pdfUrl: 'https://drive.google.com/file/d/1Dcvjb_vOxn2bCzGjVBE4_EmoXVGERpAI/preview',
+    videoUrl: '../media/mizone_tvc.m4v',
+    scale: 'National brand ambassador TVC | three 15-second cuts | multi-scenario production'
+  },
+  shakira: {
+    image: '../cover_images/Shakira.png',
+    category: 'TVC + Integrated Marketing', brand: 'SHAKIRA', title: '"Ling Qi Moment" TVC Production & Annual Event Video',
+    accent: '#9B59D0',
+    meta: [
+      { label: 'Company', value: 'Fred & Farid' },
+      { label: 'Role', value: 'Account Executive' },
+      { label: 'Year', value: '2022' },
+      { label: 'Type', value: 'TVC · Event Video · Brand Integration' }
+    ],
+    objective: 'Built around the brand\'s core slogan "It all starts with a Ling Qi moment" — owned TVC production and annual-event video editing, extending the idea into social content, KV visuals, and full-funnel brand communication.',
+    bullets: [
+      'Brand slogan: Ling Qi Moment — the core concept behind the TVC',
+      'TVC production: involved from brief to final cut',
+      'Annual event video editing',
+      'KV direction (3D product key visual)',
+      'Logo system: Ling Qi logo + brand logo dual application',
+      'Social content principles + KOL direction (Douyin-first)'
+    ],
+    slides: [],
+    pdfUrl: '../presentations/shakira.pdf',
+    videoUrl: '../media/shakira_video.mp4',
+    scale: 'TVC production + annual event video | Ling Qi Moment integrated proposal'
+  },
+  earnestliving: {
+    image: '../cover_images/EarnestLiving.jpg',
+    category: 'Brand Strategy × E-commerce', brand: 'EARNEST LIVING', title: 'Full Brand Ownership — Strategy · Product · Social · Visuals',
+    accent: '#C4B49A',
+    meta: [
+      { label: 'Company', value: 'Jason Craft' },
+      { label: 'Role', value: 'Brand & Product Team Leader' },
+      { label: 'Year', value: '2023–2026' },
+      { label: 'Type', value: 'Brand Transformation · E-commerce Strategy' }
+    ],
+    objective: 'Led Earnest Living\'s transformation from an Amazon white-label seller into a lifestyle brand — owning brand strategy, audience positioning, product architecture, social planning, and visual execution to build long-term brand value.',
+    bullets: [
+      'Full rebrand: core identity, color system, brand language',
+      'Competitive positioning analysis & 2026 brand positioning strategy',
+      'Three core audience strategies (volume / premium / brand-building)',
+      'Product architecture matrix (Core / Premium / Artisanal lines)',
+      'Differentiated three-platform channel play: Amazon / Etsy / Shopify DTC',
+      'Amazon 9-shot listing system · A+ content production',
+      'Social planning · visual execution · KOL collaboration strategy'
+    ],
+    slides: [],
+    siteUrl: '../Earnest%20Living/brand-case-en.html',
+    scale: 'Jason Craft brand program | strategy + social + visual execution, end to end | 2023–2026'
+  },
+  prada: {
+    image: '../cover_images/Prada.jpg',
+    category: 'Integrated Marketing (WBSA Certification)', brand: 'PRADA', title: 'Luxury Makeup Line — Market Entry Plan',
+    accent: '#d2d2d2',
+    meta: [
+      { label: 'Certification', value: 'WBSA Marketing Certification' },
+      { label: 'Role', value: 'Self-initiated Project' },
+      { label: 'Year', value: '2020' },
+      { label: 'Type', value: 'Integrated Marketing Proposal' }
+    ],
+    objective: 'Took the WBSA marketing certification on my own initiative after entering the workforce. The exam brief: a market-entry strategy for a PRADA makeup line — from STP analysis to the full 7P mix — a real-world test of my passion and core marketing skills.',
+    bullets: [
+      'STP analysis: market segmentation',
+      'STP analysis: target audience definition',
+      'STP analysis: brand positioning strategy',
+      '7P marketing mix: Product / Price / Place / Promotion / People / Process / Physical Evidence',
+      'Luxury makeup market-entry strategy planning',
+      'Complete integrated marketing proposal'
+    ],
+    slides: [],
+    pdfUrl: 'https://drive.google.com/file/d/12_uLdhH9Ok3ozpwVKq1MgsPl8R5b2FAH/preview',
+    scale: 'WBSA certification work | complete business proposal'
+  }
+};
+
+// ── Modal Logic ────────────────────────────────────────────────────────
+const overlay = document.getElementById('modalOverlay');
+const modal = document.getElementById('modal');
+const closeBtn = document.getElementById('modalClose');
+
+function openModal(id) {
+  const c = cases[id];
+  if (!c) return;
+
+  // Header
+  document.getElementById('modalCategory').textContent = c.category;
+  document.getElementById('modalBrand').textContent = c.brand;
+  document.getElementById('modalTitle').textContent = c.title;
+  const header = document.getElementById('modalHeader');
+  header.style.borderTopColor = c.accent;
+  header.style.setProperty('--modal-accent', c.accent);
+  document.querySelector('#modalHeader .modal-header-category').style.borderColor = c.accent;
+  document.querySelector('#modalHeader .modal-header-category').style.color = c.accent;
+
+  // Video
+  const videoSection = document.getElementById('modalVideoSection');
+  const videoEl = document.getElementById('modalVideo');
+  if (c.videoUrl) {
+    videoEl.src = c.videoUrl;
+    videoSection.style.display = 'block';
+  } else {
+    videoEl.src = '';
+    videoSection.style.display = 'none';
+  }
+
+  // Slides / PDF
+  const slidesSection = document.getElementById('modalSlidesSection');
+  const slidesEl = document.getElementById('modalSlides');
+  const pdfWrap = document.getElementById('modalPdfWrap');
+  const pdfFrame = document.getElementById('modalPdfFrame');
+
+  if (c.siteUrl) {
+    pdfFrame.src = c.siteUrl;
+    pdfWrap.classList.add('site-mode');
+    pdfWrap.style.display = 'block';
+    slidesEl.innerHTML = '';
+    slidesSection.style.display = 'block';
+  } else if (c.pdfUrl) {
+    // Support multi-PDF (array of {label, url}) or single string
+    if (Array.isArray(c.pdfUrl)) {
+      const firstUrl = c.pdfUrl[0].url;
+      pdfFrame.src = firstUrl;
+      pdfWrap.classList.remove('site-mode');
+      pdfWrap.style.display = 'block';
+      // Build tab switcher
+      slidesEl.innerHTML = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">' +
+        c.pdfUrl.map((p, i) =>
+          `<button onclick="document.getElementById('modalPdfFrame').src='${p.url}';this.parentElement.querySelectorAll('button').forEach(b=>b.style.background='transparent');this.style.background='${c.accent}';this.style.color='#fff'" style="padding:8px 16px;border-radius:100px;border:1.5px solid ${c.accent};background:${i===0?c.accent:'transparent'};color:${i===0?'#fff':c.accent};font-size:12px;font-family:inherit;cursor:pointer;transition:all 0.2s;letter-spacing:0.03em">${p.label}</button>`
+        ).join('') + '</div>';
+      slidesSection.style.display = 'block';
+    } else {
+      const isDrive = c.pdfUrl.startsWith('https://');
+      pdfFrame.src = isDrive ? c.pdfUrl : c.pdfUrl + '#toolbar=0&navpanes=0';
+      pdfWrap.classList.remove('site-mode');
+      pdfWrap.style.display = 'block';
+      slidesEl.innerHTML = '';
+      slidesSection.style.display = 'block';
+    }
+  } else if (c.slides && c.slides.length > 0) {
+    pdfFrame.src = '';
+    pdfWrap.style.display = 'none';
+    slidesEl.innerHTML = c.slides.map((s, i) =>
+      `<div class="modal-slide">
+        <div class="slide-num">— ${String(i+1).padStart(2,'0')}</div>
+        <div class="slide-img-wrap"><img src="${s.img}" alt="slide ${i+1}" loading="lazy"></div>
+        ${s.caption ? `<div class="slide-caption">${s.caption}</div>` : ''}
+      </div>`
+    ).join('');
+    slidesSection.style.display = 'block';
+  } else {
+    pdfFrame.src = '';
+    pdfWrap.style.display = 'none';
+    slidesEl.innerHTML = '';
+    slidesSection.style.display = 'none';
+  }
+
+  // Meta
+  document.getElementById('modalMeta').innerHTML = c.meta.map(m =>
+    `<div class="modal-meta-item"><div class="modal-meta-label">${m.label}</div><div class="modal-meta-value">${m.value}</div></div>`
+  ).join('');
+
+  // Objective
+  document.getElementById('modalObjective').textContent = c.objective;
+
+  // Bullets
+  document.getElementById('modalBullets').innerHTML = c.bullets.map(b =>
+    `<li><span class="modal-bullet-dot" style="background:${c.accent}"></span>${b}</li>`
+  ).join('');
+
+  // Scale
+  document.getElementById('modalScale').innerHTML = `<strong>Scale / Results</strong>${c.scale}`;
+
+  // Open
+  modal.scrollTop = 0;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('modalPdfFrame').src = '';
+  document.getElementById('modalPdfWrap').classList.remove('site-mode');
+  const v = document.getElementById('modalVideo');
+  v.pause(); v.src = '';
+}
+
+// Card clicks
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    if (card.dataset.url) {
+      window.open(card.dataset.url, '_blank');
+    } else {
+      openModal(card.dataset.id);
+    }
+  });
+});
+
+// Close
+closeBtn.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Filter + Sort
+const btns = document.querySelectorAll('.filter-btn');
+const countDisplay = document.getElementById('count-display');
+const grid = document.getElementById('grid');
+let sortNewest = true; // default: newest first (2023→2020)
+
+function getYear(card) {
+  const txt = card.querySelector('.card-year-badge').textContent; // e.g. "2020", "2023–2026"
+  return parseInt(txt.split('–').pop()); // take the last year for range
+}
+
+function applySort() {
+  const allCards = [...grid.querySelectorAll('.card')];
+  allCards.sort((a, b) => sortNewest ? getYear(b) - getYear(a) : getYear(a) - getYear(b));
+  allCards.forEach(c => grid.appendChild(c));
+}
+
+function updateCount() {
+  countDisplay.textContent = '(' + document.querySelectorAll('.card:not(.hidden)').length + ')';
+}
+
+btns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    btns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(card =>
+      card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter)
+    );
+    updateCount();
+  });
+});
+
+const sortBtn = document.getElementById('sort-btn');
+const sortIcon = document.getElementById('sort-icon');
+const sortLabel = document.getElementById('sort-label');
+
+sortBtn.addEventListener('click', () => {
+  sortNewest = !sortNewest;
+  sortIcon.textContent = sortNewest ? '↑' : '↓';
+  sortLabel.textContent = sortNewest ? 'Newest first' : 'Oldest first';
+  sortBtn.style.borderColor = '#111';
+  sortBtn.style.color = '#111';
+  applySort();
+});
+
+// Init: newest first
+applySort();
+updateCount();
+</script>
+</body>
